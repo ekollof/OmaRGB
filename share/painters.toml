@@ -21,6 +21,11 @@ source = "arch"
 packages = ["asusctl"]
 
 [[painter]]
+engine = "razer"
+source = "arch"
+packages = ["linux-omarchy-openrazer", "openrazer-driver"]
+
+[[painter]]
 engine = "framework16"
 source = "arch"
 packages = ["qmk-hid"]

@@ -60,6 +60,15 @@ name = "Framework Laptop 16"
 engine = "framework16"
 effect = "solid"
 
+# Same machine as omarchy-hw-razer: sys_vendor "Razer". The lighting node
+# is OpenRazer's; a Razer mouse or keyboard peripheral still goes to OpenRGB.
+[[device]]
+bus = "dmi"
+id = "Razer:*"
+name = "Razer laptop keyboard"
+engine = "razer"
+effect = "solid"
+
 [[device]]
 bus = "dmi"
 id = "*:X470 GAMING PLUS MAX*"

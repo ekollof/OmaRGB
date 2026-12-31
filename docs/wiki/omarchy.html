@@ -29,23 +29,24 @@
     <p>These Omarchy commands become no-ops while the shims are first on <code>PATH</code>. The theme hook runs <code>omargb apply</code> instead.</p>
     <ul>
       <li><code>omarchy-theme-set-keyboard</code></li>
-      <li><code>omarchy-theme-set-openrgb</code></li>
       <li><code>omarchy-theme-set-keyboard-asus-rog</code></li>
       <li><code>omarchy-theme-set-keyboard-f16</code></li>
+      <li><code>omarchy-theme-set-keyboard-razer</code></li>
     </ul>
     <p>Until that login, Omarchy may paint first and the theme hook corrects it. <code>uninstall.sh</code> removes the hooks and the shims and puts back anything the installer stepped aside.</p>
 
     <h2>What is kept</h2>
-    <p>The ASUS and Framework rows use the same machine checks as <code>omarchy-hw-asus-rog</code> and <code>omarchy-hw-framework16</code>.</p>
+    <p>The ASUS, Framework, and Razer rows use the same machine checks as <code>omarchy-hw-asus-rog</code>, <code>omarchy-hw-framework16</code>, and <code>omarchy-hw-razer</code>.</p>
     <ul>
       <li>ASUS is <code>sys_vendor</code> <code>ASUSTeK COMPUTER INC.</code> with <code>ROG</code> in the product family. The paint is still <code>asusctl aura effect static</code>.</li>
       <li>Framework is a <code>Framework</code> machine with <code>Laptop 16</code> in the product name or family, and the USB id <code>32ac:0012</code> the udev rule allows. The paint is still five <code>qmk_hid via</code> calls: effect 1, hue, saturation, brightness 100, and save. Hue and saturation follow <code>colorsys</code>, which is what Omarchy's QMK helper matches.</li>
+      <li>Razer is a <code>sys_vendor</code> of <code>Razer</code>. The paint is still three RGB bytes to OpenRazer's <code>matrix_effect_static</code> node.</li>
       <li>The Framework udev rule is the one Omarchy ships. <code>install.sh</code> copies it when this machine matches.</li>
     </ul>
 
     <h2>What is different</h2>
     <p>The colour is a stop from <code>colors.toml</code>, after the white floor is removed. It is not the raw <code>keyboard.rgb</code> accent.</p>
-    <p>Omarchy's OpenRGB painter reads that accent, mixes it 40% toward white, and prefers a mode whose name contains "gradient". If the scan fails it falls back to one static broadcast. OmaRGB does not mix toward white and does not broadcast. It talks to the OpenRGB server on <code>127.0.0.1:6742</code>. Every controller that can take a colour is painted. A per-key keyboard gets the theme stops across the keys, or down them when the panel says so. One LED, or a static mode, is one colour.</p>
+    <p>Omarchy's keyboard painters read the raw <code>keyboard.rgb</code> accent. OmaRGB paints the processed theme stop instead, and for OpenRGB devices it talks to the OpenRGB server on <code>127.0.0.1:6742</code> rather than mixing a colour toward white. Every controller that can take a colour is painted. A per-key keyboard gets the theme stops across the keys, or down them when the panel says so. One LED, or a static mode, is one colour.</p>
     <p>Home Assistant lamps use the warmest stop by default. The bar can cycle warmest, least blue, most saturated, coolest, and brightest. A lamp that is off stays off.</p>
 
     <h2>What is not from Omarchy</h2>

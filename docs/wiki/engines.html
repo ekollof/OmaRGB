@@ -42,6 +42,9 @@
     <h2><code>framework16</code></h2>
     <p>A Framework Laptop 16 keyboard, matched the same way as <code>omarchy-hw-framework16</code>, including USB <code>32ac:0012</code>. <code>install.sh</code> installs <code>qmk-hid</code> and, when the rule is not already there, copies Omarchy's unprivileged hidraw rule to <code>/etc/udev/rules.d/50-framework16-qmk-hid.rules</code>. The paint is one theme colour: effect 1, hue, saturation, brightness 100, and save. Hue and saturation follow <code>colorsys</code>.</p>
 
+    <h2><code>razer</code></h2>
+    <p>A Razer laptop keyboard, matched the same way as <code>omarchy-hw-razer</code>: a <code>sys_vendor</code> of <code>Razer</code>. <code>install.sh</code> installs <code>linux-omarchy-openrazer</code> and <code>openrazer-driver</code> when this machine matches; Omarchy's own hardware install already puts the user in the <code>openrazer</code> group on Razer laptops, and only that group may write the lighting node. The paint is one theme colour, the solid's three bytes to <code>/sys/bus/hid/drivers/razerkbd/*/matrix_effect_static</code>.</p>
+
     <h2><code>homeassistant</code></h2>
     <p>There is no package. Lamps come from <code>~/.config/hass.cfg</code>, the same file wallpaperctl uses when that package is installed. OmaRGB does not create the file. It has to be readable only by its owner. A mode such as <code>644</code> is rejected and the lamps stay as they are.</p>
     <pre><code>install -m 600 /dev/null ~/.config/hass.cfg</code></pre>

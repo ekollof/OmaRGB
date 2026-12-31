@@ -5,6 +5,7 @@ from omargb.engines.framework16 import Framework16
 from omargb.engines.homeassistant import HomeAssistant
 from omargb.engines.openlinkhub import OpenLinkHub
 from omargb.engines.openrgb import OpenRgb
+from omargb.engines.razer import Razer
 from omargb.engines.vanguard_k08 import VanguardK08
 
 ENGINES = {
@@ -15,6 +16,7 @@ ENGINES = {
         OpenLinkHub(),
         AsusRog(),
         Framework16(),
+        Razer(),
         HomeAssistant(),
     )
 }

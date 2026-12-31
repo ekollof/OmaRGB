@@ -8,7 +8,7 @@ OmaRGB paints RGB hardware from the active Omarchy theme. Mice, DRAM, motherboar
 
 The site is [ekollof.github.io/OmaRGB](https://ekollof.github.io/OmaRGB/). The [wiki](https://ekollof.github.io/OmaRGB/wiki/) covers supported and tested devices, how to extend OmaRGB, and what it inherits from Omarchy.
 
-After install, Omarchy's RGB commands (`omarchy-theme-set-keyboard`, OpenRGB, ASUS `asusctl`, Framework `qmk_hid`) are shadowed and the theme-set hook runs OmaRGB instead.
+After install, Omarchy's RGB commands (`omarchy-theme-set-keyboard`, ASUS `asusctl`, Framework `qmk_hid`, Razer sysfs) are shadowed and the theme-set hook runs OmaRGB instead.
 
 ## Install
 
@@ -58,7 +58,7 @@ New devices and engines start as a GitHub issue. The steps are in [CONTRIBUTE.md
 |---|---|
 | `bus` | `usb`, `pci`, `dmi`, `openrgb`, or `hass` |
 | `id` | `vendor:product` hex, `vendor:name` for a DMI board, product family, or product name, an OpenRGB device name, or a Home Assistant entity id (wildcards allowed) |
-| `engine` | `vanguard_k08`, `openrgb`, `openlinkhub`, `asus_rog`, `framework16`, or `homeassistant` |
+| `engine` | `vanguard_k08`, `openrgb`, `openlinkhub`, `asus_rog`, `framework16`, `razer`, or `homeassistant` |
 | `effect` | `solid` or `gradient` |
 | `openrgb` | Name substring, when that engine has to find the device inside OpenRGB |
 | `fallback` | Engine used when the first one cannot run |
@@ -72,7 +72,7 @@ Engines live in `omargb/engines/`. A new engine is a class with `name` and `appl
 - `vanguard_k08` speaks the K08 hidraw protocol and changes only LED colours, so the key map is left as the keyboard has it.
 - `openrgb` talks to the OpenRGB server on `127.0.0.1:6742`. Every controller that can take a colour is painted. More than one per-LED colour is a gradient: a keyboard matrix runs across the keys, or down them when the panel says so, and anything without a matrix follows the LED list, at that mode's full brightness. One LED, or a static mode, is the single theme colour. The hardware OpenRGB can drive is [its 1.1 supported-device list](https://openrgb.org/devices_1.1.html).
 - `openlinkhub` posts the theme colour to the local OpenLinkHub service (`127.0.0.1:27003`, `/api/color/all`). A USB id on [OpenLinkHub's supported-device list](https://openlinkhub.dev/devices.html) is painted that way. The ids are `share/openlinkhub.toml`. A device that can take a colour per LED stays with OpenRGB. If OpenLinkHub is down and OpenRGB can see the same device, that row falls back to one OpenRGB colour.
-- `asus_rog` and `framework16` cover the laptop keyboards Omarchy used to paint itself.
+- `asus_rog`, `framework16`, and `razer` cover the laptop keyboards Omarchy used to paint itself.
 - `homeassistant` sets a theme colour on Home Assistant lights that are already on. The default is the warmest palette colour, so a blue stop does not win. The bar panel cycles warmest, least blue, most saturated, coolest, and brightest. The lamps and the token live in `~/.config/hass.cfg`. Setup for every engine, including that file, is on the [engines](https://ekollof.github.io/OmaRGB/wiki/engines.html) page.
 
 ## Tests
