@@ -4,6 +4,13 @@
 # A new engine adds its block in the same change as the engine.
 
 [[painter]]
+engine = "vanguard_k08"
+# No package: OmaRGB ships the udev rule that lets the session user open the
+# keyboard's hidraw node. The path is relative to this checkout.
+udev = "share/udev/60-vanguard-k08.rules"
+udev_dest = "/etc/udev/rules.d/60-vanguard-k08.rules"
+
+[[painter]]
 engine = "openrgb"
 source = "arch"
 packages = ["openrgb"]

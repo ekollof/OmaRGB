@@ -1,0 +1,2 @@
+# Sound BlasterX Vanguard K08 (041e:3126)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="041e", ATTRS{idProduct}=="3126", TAG+="uaccess"

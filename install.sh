@@ -212,7 +212,9 @@ PY
     omarchy-pkg-aur-add "${aur_pkgs[@]}"
   fi
   for rule in "${udev_rules[@]+"${udev_rules[@]}"}"; do
-    src="${OMARCHY_PATH:-/usr/share/omarchy}/${rule%%$'\t'*}"
+    rel="${rule%%$'\t'*}"
+    src="$root/$rel"
+    [[ -f $src ]] || src="${OMARCHY_PATH:-/usr/share/omarchy}/$rel"
     dest="${rule#*$'\t'}"
     if [[ -f $src && ! -f $dest ]]; then
       sudo install -m 644 "$src" "$dest"
