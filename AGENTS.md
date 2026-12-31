@@ -7,7 +7,7 @@ OmaRGB paints RGB hardware from the active Omarchy theme. This file is the worki
 - Colours come only from `~/.local/state/omarchy/current/theme/colors.toml`. `keyboard.rgb` is a one-colour fallback for themes that have no `color0`–`color15`.
 - Do not sample wallpaper pixels. Do not invent hues that are not in the theme file.
 - A backlight emits every channel. Pastel hexes look coloured on a dark terminal and white as light. `omargb/theme.py` drops the white floor and scales the strongest remaining channel to 255. Keep that. Do not mix colours toward white the way `omarchy-theme-set-openrgb` does.
-- Skip terminal chrome `color0`, `color7`, `color8`, and `color15`, and any slot whose chroma peak is under 24.
+- Skip terminal chrome `color0`, `color7`, `color8`, and `color15`, and any slot whose chroma peak is under 24. If that leaves no chromatic colour at all (a monochrome palette), the theme paints white rather than leaving the previous theme's colour on the hardware; `keyboard.rgb` is tried first when the slots are all neutral.
 
 ## What to edit
 

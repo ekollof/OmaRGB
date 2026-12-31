@@ -3,7 +3,9 @@
 colors.toml is the source of truth. keyboard.rgb is a one-colour fallback for
 themes that do not ship the 16 ANSI slots. Pastel hexes are rewritten for
 light-emitting hardware: the white floor is removed and the strongest remaining
-channel is turned fully on.
+channel is turned fully on. A palette with no chromatic colour at all (a
+monochrome wallpaper) paints white instead of leaving the last theme's colour
+on the hardware.
 """
 
 import math
@@ -101,22 +103,21 @@ def load_theme(path: Path) -> Theme | None:
         sources = [(index, value) for index, value in slots if index not in NEUTRAL_SLOTS]
     else:
         sources = list(enumerate(named))
-    if not sources:
-        keyboard = path.parent / "keyboard.rgb"
-        if keyboard.is_file():
-            text = keyboard.read_text().strip()
-            if re.fullmatch(r"#?[0-9a-fA-F]{6}", text):
-                sources = [(0, text.removeprefix("#"))]
-    converted: list[tuple[float, tuple[int, int, int]]] = []
-    colours: list[tuple[int, int, int]] = []
-    for _index, text in sources:
-        led = to_led(parse_rgb(text))
-        if led is None or led in ((0, 0, 0), (255, 255, 255)):
-            continue
-        colours.append(led)
-        converted.append((hue(led), led))
+    converted, colours, parsed = _led_colours(sources)
     if not converted:
-        return None
+        # Neutral slots are skipped above. When that leaves nothing, the
+        # keyboard accent may still carry the theme's one chromatic colour.
+        keyboard = _keyboard_rgb(path)
+        if keyboard is not None:
+            more, more_colours, more_parsed = _led_colours([(0, keyboard)])
+            converted += more
+            colours += more_colours
+            parsed += more_parsed
+    if not converted:
+        if not parsed or max(max(colour) for colour in parsed) == 0:
+            return None
+        white = (PEAK, PEAK, PEAK)
+        return Theme(path=path, stops=(white,), solid=white, colours=(white,))
     converted.sort()
     unique: list[tuple[float, tuple[int, int, int]]] = []
     for item in converted:
@@ -130,6 +131,37 @@ def load_theme(path: Path) -> Theme | None:
     stops = tuple(colour for _hue, colour in chosen)
     solid = max(stops, key=lambda colour: max(colour) - min(colour))
     return Theme(path=path, stops=stops, solid=solid, colours=tuple(colours))
+
+
+def _led_colours(
+    sources: list[tuple[int, str]],
+) -> tuple[
+    list[tuple[float, tuple[int, int, int]]],
+    list[tuple[int, int, int]],
+    list[tuple[int, int, int]],
+]:
+    converted: list[tuple[float, tuple[int, int, int]]] = []
+    colours: list[tuple[int, int, int]] = []
+    parsed: list[tuple[int, int, int]] = []
+    for _index, text in sources:
+        rgb = parse_rgb(text)
+        parsed.append(rgb)
+        led = to_led(rgb)
+        if led is None or led in ((0, 0, 0), (PEAK, PEAK, PEAK)):
+            continue
+        colours.append(led)
+        converted.append((hue(led), led))
+    return converted, colours, parsed
+
+
+def _keyboard_rgb(path: Path) -> str | None:
+    keyboard = path.parent / "keyboard.rgb"
+    if not keyboard.is_file():
+        return None
+    text = keyboard.read_text().strip()
+    if re.fullmatch(r"#?[0-9a-fA-F]{6}", text):
+        return text.removeprefix("#")
+    return None
 
 
 def _strategy_score(colour: tuple[int, int, int], strategy: str) -> float:
